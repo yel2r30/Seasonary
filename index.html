@@ -336,10 +336,10 @@ const games=[
         "출구 조건 충족 후 탈출"
       ]
     ],
-    "note": "기획서에서 확인된 조작만 안내합니다. 세부 이동·운전 키는 최종 실행 파일의 안내를 확인해야 합니다.",
-    "launch": "",
+    "note": "기획서에서 확인된 조작만 안내합니다. 세부 이동·운전 키는 최종 실행 파일의 안내를 확인해야 합니다. 실행 파일은 Google Drive에서 ZIP을 다운로드하고 전체 압축을 해제한 뒤 실행하세요. 현재는 파일 접근 권한이 있는 계정만 다운로드할 수 있습니다.",
+    "launch": "https://drive.google.com/file/d/1T3h8mWssNFZVYlJ9BsPZb0n3lpwF7zAk/view?usp=drivesdk",
     "mode": "download",
-    "status": "Windows 빌드 공개 여부 확인 중"
+    "status": "Windows x64 · ZIP 약 130MB · Google Drive 접근 권한 필요"
   }
 ];
 function art(id){const wrap=(body)=>'<svg viewBox="0 0 300 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
@@ -403,7 +403,7 @@ const centers=[1400,2780,4120,5540];
 games.forEach((g,i)=>{
  const land=document.createElement('div');land.className='title-land '+g.id;land.innerHTML=art(g.id);$('title-backdrop').append(land);
  const sec=document.createElement('section');sec.className='chapter '+g.id;sec.id='chapter-'+g.id;sec.setAttribute('aria-label',g.ko+' — '+g.title);
- sec.innerHTML='<div class="travel-beat travel-season"><div class="travel-copy"><div class="eyebrow">'+g.n+' / 04 · '+g.ko+'</div><h2>'+g.en+'.</h2><p>'+chapters[i].headline+'</p></div></div><div class="travel-beat travel-story"><div class="travel-copy">'+chapters[i].lines.map(t=>'<p>'+t+'</p>').join('')+'</div></div><div class="travel-beat travel-game" id="game-'+g.id+'"><div class="travel-copy"><div class="eyebrow">'+g.n+' / THE GAME</div><div class="game-art">'+art(g.id)+'<span class="preview-label">계절 콘셉트 이미지</span></div><h2>'+g.title+'</h2><p class="game-genre">'+g.genre+'</p><p class="game-desc">'+g.desc+'</p><div class="game-buttons"><button class="play">'+(g.launch?(g.mode==='download'?'Windows 다운로드':'게임 시작 ↗'):(g.mode==='download'?'공개 준비 중':'게임 연결 예정'))+'</button><button class="guide">플레이 가이드</button></div>'+(g.launch?'':'<p class="game-status">'+g.status+'</p>')+'</div></div>'+(i<3?'<div class="travel-link" aria-hidden="true"><span>다음 계절로  ↓</span></div>':'<div class="travel-link" aria-hidden="true"><span>이야기의 끝으로  ↓</span></div>');
+ sec.innerHTML='<div class="travel-beat travel-season"><div class="travel-copy"><div class="eyebrow">'+g.n+' / 04 · '+g.ko+'</div><h2>'+g.en+'.</h2><p>'+chapters[i].headline+'</p></div></div><div class="travel-beat travel-story"><div class="travel-copy">'+chapters[i].lines.map(t=>'<p>'+t+'</p>').join('')+'</div></div><div class="travel-beat travel-game" id="game-'+g.id+'"><div class="travel-copy"><div class="eyebrow">'+g.n+' / THE GAME</div><div class="game-art">'+art(g.id)+'<span class="preview-label">계절 콘셉트 이미지</span></div><h2>'+g.title+'</h2><p class="game-genre">'+g.genre+'</p><p class="game-desc">'+g.desc+'</p><div class="game-buttons"><button class="play">'+(g.launch?(g.mode==='download'?'Windows 실행 파일 ↗':'게임 시작 ↗'):(g.mode==='download'?'공개 준비 중':'게임 연결 예정'))+'</button><button class="guide">플레이 가이드</button></div>'+(g.status?'<p class="game-status">'+g.status+'</p>':'')+'</div></div>'+(i<3?'<div class="travel-link" aria-hidden="true"><span>다음 계절로  ↓</span></div>':'<div class="travel-link" aria-hidden="true"><span>이야기의 끝으로  ↓</span></div>');
  $('chapters').append(sec);
  const game=sec.querySelector('.travel-game');game.querySelector('.play').onclick=()=>play(g);game.querySelector('.guide').onclick=()=>guide(g);
  scenes.push({sec,season:sec.querySelector('.travel-season'),story:sec.querySelector('.travel-story'),game,link:sec.querySelector('.travel-link')});
