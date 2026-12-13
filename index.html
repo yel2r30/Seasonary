@@ -133,7 +133,7 @@ dialog{overflow-y:auto;overscroll-behavior:contain}dialog form{position:sticky;b
 <div id="chapters"></div>
 <section id="ending" class="ending" aria-labelledby="ending-title"><div class="ending-content"><p>봄에 깨어난 생명,</p><p>잠들지 못했던 여름밤과 가을의 악몽.</p><p>길었던 겨울도 어느새 끝을 향해 간다.</p><div class="ending-mark" aria-hidden="true">✧</div><p>눈이 녹고, 작은 싹이 돋아났다.</p><h2 id="ending-title">그리고, 다시 봄.</h2><div class="ending-sign">Seasonary.</div><div class="ending-credit">GAME FACTORY · 2026</div><div class="ending-actions"><button id="back-title">타이틀로</button><button id="ending-credits">제작진</button></div></div></section>
 </div>
-</main><audio id="site-bgm" loop preload="none" src="https://opengameart.org/sites/default/files/first_light_particles_0.wav"></audio><button type="button" id="sound-toggle" class="sound-toggle" data-off="true" aria-label="배경음악 재생" aria-pressed="false" title="배경음악 재생"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g class="waves"><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><path class="slash" d="m16 9 5 6m0-6-5 6"/></svg></button><dialog id="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div><form method="dialog"><button>닫기</button></form></dialog>
+</main><audio id="site-bgm" loop preload="auto" playsinline src="https://opengameart.org/sites/default/files/first_light_particles_0.wav"></audio><button type="button" id="sound-toggle" class="sound-toggle" data-off="true" aria-label="배경음악 재생" aria-pressed="false" title="배경음악 재생"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g class="waves"><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><path class="slash" d="m16 9 5 6m0-6-5 6"/></svg></button><dialog id="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div><form method="dialog"><button>닫기</button></form></dialog>
 <script>
 'use strict';
 const games=[
@@ -415,15 +415,30 @@ function guide(g){modal(g.title+' · 플레이 가이드','<div class="guide-met
 
 // The original CC0 recording is served by the artist's OpenGameArt upload.
 const bgm=$('site-bgm');
-let audioEnabled=true, audioLevel=.35, audioStarted=false, audioMessage='시작하기를 누르면 배경음악이 재생됩니다.';
+let audioEnabled=true, audioLevel=.35, audioStarted=false, audioPending=null, audioMessage='배경음악을 불러오는 중…';
 try{const v=localStorage.getItem('seasonary-audio-volume');if(v!==null&&Number.isFinite(Number(v)))audioLevel=Math.max(0,Math.min(1,Number(v)));audioEnabled=localStorage.getItem('seasonary-audio-enabled')!=='false'}catch{}
 function saveAudio(){try{localStorage.setItem('seasonary-audio-volume',String(audioLevel));localStorage.setItem('seasonary-audio-enabled',String(audioEnabled))}catch{}}
 function syncAudio(){bgm.volume=audioLevel;bgm.muted=!audioEnabled||audioLevel===0;const on=!bgm.paused&&!bgm.muted;const b=$('sound-toggle');b.dataset.off=String(!on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 재생');b.title=on?'배경음악 끄기':'배경음악 재생';const c=$('audio-enabled');if(c)c.checked=audioEnabled;const label=$('audio-percent');if(label)label.textContent=Math.round(audioLevel*100)+'%';const state=$('audio-state');if(state)state.textContent=audioMessage}
-function startAudio(){audioStarted=true;if(!audioEnabled||audioLevel===0){syncAudio();return}bgm.muted=false;bgm.volume=audioLevel;audioMessage='배경음악을 불러오는 중…';syncAudio();bgm.play().then(()=>{audioMessage='배경음악 재생 중';syncAudio()}).catch(e=>{audioMessage=e.name==='NotAllowedError'?'음악 버튼을 눌러 재생해 주세요.':'음원을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.';syncAudio()})}
+function startAudio(){
+ if(!audioEnabled||audioLevel===0||document.hidden){syncAudio();return}
+ if(!bgm.paused){syncAudio();return}
+ if(audioPending)return audioPending;
+ bgm.muted=false;bgm.volume=audioLevel;audioMessage='배경음악을 불러오는 중…';syncAudio();
+ audioPending=bgm.play().then(()=>{audioStarted=true;audioMessage='배경음악 재생 중';syncAudio()}).catch(e=>{audioMessage=e.name==='NotAllowedError'?'화면을 한 번 터치하면 음악이 재생됩니다.':'음원을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.';syncAudio()}).finally(()=>{audioPending=null});
+ return audioPending;
+}
+function unlockTitleMusic(e){
+ if(!audioEnabled||audioLevel===0||!bgm.paused)return;
+ if(e.target instanceof Element&&e.target.closest('#sound-toggle,#dialog,#title-settings,#journey-settings,.play'))return;
+ if(e.type==='keydown'&&(e.repeat||['Escape','Tab','Shift','Control','Alt','Meta'].includes(e.key)))return;
+ startAudio();
+}
+document.addEventListener('click',unlockTitleMusic,{capture:true});
+document.addEventListener('keydown',unlockTitleMusic,{capture:true});
 function toggleAudio(){if(audioEnabled&&!bgm.paused&&!bgm.muted){audioEnabled=false;bgm.pause();audioMessage='배경음악 꺼짐'}else{audioEnabled=true;if(audioLevel===0)audioLevel=.35;startAudio()}saveAudio();syncAudio()}
 $('sound-toggle').onclick=toggleAudio;
 bgm.addEventListener('playing',()=>{audioMessage='배경음악 재생 중';syncAudio()});bgm.addEventListener('pause',syncAudio);bgm.addEventListener('error',()=>{audioMessage='음원을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.';syncAudio()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm.pause()}else if(audioStarted&&audioEnabled&&audioLevel>0){startAudio()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm.pause()}else if(audioEnabled&&audioLevel>0){startAudio()}});
 function bindAudioSettings(){const en=$('audio-enabled'),vol=$('audio-volume');en.checked=audioEnabled;vol.value=String(Math.round(audioLevel*100));en.onchange=()=>{audioEnabled=en.checked;if(audioEnabled){if(audioLevel===0){audioLevel=.35;vol.value='35'}startAudio()}else{bgm.pause();audioMessage='배경음악 꺼짐'}saveAudio();syncAudio()};vol.oninput=()=>{audioLevel=Number(vol.value)/100;if(audioLevel===0){bgm.pause();audioMessage='음량 0%'}else if(audioEnabled&&bgm.paused){startAudio()}saveAudio();syncAudio()};syncAudio()}
 syncAudio();
 
@@ -471,5 +486,5 @@ function update(){
 }
 function jumpGame(i){const o=scenes[i];if(!o)return;const y=o.game.getBoundingClientRect().top+window.scrollY+Math.max(0,(o.game.offsetHeight-window.innerHeight)/2);window.scrollTo({top:y,behavior:reduce?'instant':'smooth'})}
 function route(){const key=location.hash.slice(1)||'title';const i=games.findIndex(g=>g.id===key);const isTitle=key==='title'||(!['journey','home','collection','prologue','epilogue','project'].includes(key)&&i<0);$('title').hidden=!isTitle;$('journey').hidden=isTitle;window.scrollTo(0,0);if(!isTitle){$('ending').classList.add('armed');$('ending').classList.remove('in-view');requestAnimationFrame(()=>{if(i>=0)jumpGame(i);else if(key==='epilogue')$('ending').scrollIntoView();else if(key==='project')credits();requestUpdate()})}}
-window.addEventListener('scroll',requestUpdate,{passive:true});window.addEventListener('resize',requestUpdate);window.visualViewport?.addEventListener('resize',requestUpdate);window.addEventListener('hashchange',route);route();
+window.addEventListener('scroll',requestUpdate,{passive:true});window.addEventListener('resize',requestUpdate);window.visualViewport?.addEventListener('resize',requestUpdate);window.addEventListener('hashchange',route);route();startAudio();
 </script></body></html>
