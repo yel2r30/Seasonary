@@ -26,3 +26,9 @@
 ## 게임 연결
 
 현재 게임 실행 파일은 포함하지 않습니다. `index.html`의 `games` 배열에서 각 작품의 `launch`에 확인된 실행 페이지의 상대 경로 또는 HTTPS 주소를 입력합니다. Windows 빌드는 공개 여부와 배포 파일을 확인한 후 연결합니다. 조작 안내 및 크레딧도 최종 결과물과 대조하여 확정합니다.
+
+## BGM
+
+- First Light Particles — Yoiyami, [원본 및 CC0 안내](https://opengameart.org/node/182244), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- 원본 WAV를 OpenGameArt에서 직접 불러옵니다. 음원 파일은 저장소에 포함되지 않았습니다.
+- 시작 버튼을 누르면 재생하며, 설정 또는 우측 하단 음악 버튼으로 조절할 수 있습니다. 기본 음량 35%, 반복 재생, 음량 및 활성화 상태 저장.
