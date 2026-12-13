@@ -10,6 +10,34 @@
 dialog{background:#f5f1e7;color:#26332a;border:1px solid #d7d7c8;border-radius:4px;width:min(90vw,540px);max-height:85svh;padding:28px;box-shadow:0 20px 90px #0005}dialog::backdrop{background:#111c18b0}dialog h2{margin:0 0 15px;font-size:24px}dialog p{color:#58665b;line-height:1.7}dialog button{color:#26332a;background:transparent;border:1px solid #a9b2a5;padding:7px 16px}dialog table{width:100%;border-collapse:collapse;font-size:13px}dialog td,dialog th{border-bottom:1px solid #d9d9cc;padding:8px 4px;text-align:left}dialog kbd{display:inline-block;padding:3px 7px;border:1px solid #d2d6ca;font:600 12px var(--sans)}dialog .control-row{display:flex;align-items:center;gap:9px;margin:8px 0;font-size:13px}dialog form{margin-top:20px}
 @media(max-width:600px){.title-backdrop{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}.logo{font-size:clamp(57px,14vw,100px)}.corner{top:16px;left:17px}.season-nav{right:5px;padding:8px 3px;gap:12px}.season-nav button{padding:5px 3px}.season-nav button span{display:none}.season-scene,.story-scene,.game-scene{max-width:calc(100% - 58px);padding-left:10px;padding-right:10px}.game-scene .game-art{width:min(300px,65vw);height:clamp(100px,22svh,180px)}.game-buttons button{padding:8px 12px}.journey-nav .mini-logo{font-size:20px}.stage-cue{bottom:20px}.ending{padding:80px 30px}.story-scene p{line-height:1.75}}@media(max-height:520px) and (orientation:landscape){.title-content{padding:15px}.logo{font-size:76px}.ornament{margin:10px 0}.title-menu{gap:0}.title-menu button{padding:4px 20px}.title-menu .start{padding:7px 25px}.stage{min-height:280px}.game-scene{padding:30px 12px 40px}.game-scene .game-art{display:none}.game-scene h2{font-size:35px}.game-scene .game-desc{font-size:13px;margin-bottom:9px}.stage-cue{bottom:9px}}
 .reduced .chapter{height:auto}.reduced .stage{position:relative;height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 0 70px;gap:20px}.reduced .season-scene,.reduced .story-scene,.reduced .game-scene{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important;padding:10px 12px}.reduced .season-scene h2{font-size:clamp(55px,10vw,105px)}.reduced .story-scene p{font-size:clamp(17px,2.1vw,25px);margin:5px 0}.reduced .game-scene .game-art{display:none}.reduced .ending-content>*{opacity:1!important;transform:none!important}.reduced .ending-spring{opacity:1}.reduced *{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* A continuous illustrated journey: scenery dissolves into the next season. */
+.chapter{height:250svh}
+.season-bridge{position:relative;height:48svh;min-height:180px;isolation:isolate;overflow:hidden;background:var(--bridge-from);pointer-events:none}
+.bridge-art{position:absolute;inset:-3%;z-index:-3}
+.bridge-art svg{display:block;width:100%;height:100%}
+.bridge-next{opacity:var(--blend,0)}
+.season-bridge:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bridge-from),transparent 36%,transparent 62%,var(--bridge-to));opacity:.9}
+.bridge-shade{position:absolute;inset:0;background:#14201b;opacity:.28;z-index:-2}
+.bridge-mark{position:absolute;inset:0;display:grid;place-items:center;color:#fff9e4a0;font-size:18px;letter-spacing:.32em;opacity:var(--mark,0)}
+.intro{min-height:94svh}
+.game-scene{max-width:min(900px,calc(100% - 140px))}
+.game-scene .game-art{width:min(500px,72vw);height:clamp(110px,29svh,270px)}
+.game-scene h2{font-size:clamp(32px,5.5vw,76px)}
+.game-scene .game-desc{max-width:580px}
+.game-scene .preview-label{letter-spacing:.08em}
+.game-status{font-size:11px;color:var(--light);opacity:.85;margin:10px 0 0}
+.season-nav button{min-height:28px}
+.season-nav button:focus-visible{outline-offset:1px}
+.season-nav button[aria-current=true] i{box-shadow:0 0 10px var(--season)}
+.ending{min-height:100svh}
+.reduced .season-bridge{height:120px;min-height:0}
+.reduced .bridge-next{opacity:.65!important}
+.reduced .bridge-mark{opacity:0!important}
+.reduced .game-scene .game-art{display:block;height:clamp(100px,24svh,200px)}
+@media(max-width:600px){.chapter{height:235svh}.season-bridge{height:35svh;min-height:140px}.game-scene{max-width:calc(100% - 58px)}.game-scene .game-art{width:min(330px,65vw);height:clamp(100px,23svh,190px)}}
+@media(max-height:520px) and (orientation:landscape){.game-scene .game-art,.reduced .game-scene .game-art{display:none}.game-scene h2{font-size:35px}.game-status{margin-top:5px}.season-bridge{min-height:120px}}
+
 </style></head><body>
 <main>
 <section id="title" class="screen title-screen" aria-label="게임 타이틀"><div class="title-backdrop" id="title-backdrop" aria-hidden="true"></div><div class="corner">GAME FACTORY</div><div class="title-content"><div class="title-kicker">FOUR SEASONS</div><h1 class="logo">Season<i>ary</i>.</h1><div class="ornament" aria-hidden="true"><span class="spring"></span><span class="summer"></span>✧<span class="autumn"></span><span class="winter"></span></div><nav class="title-menu" aria-label="타이틀 메뉴"><button class="start" id="start">시작하기</button><button id="title-settings">설정</button><button id="title-credits">제작진</button></nav></div><div class="copyright">© 2026 GAME FACTORY</div></section>
@@ -46,6 +74,8 @@ const chapters=[
 ];
 const scenes=[];
 const navs=[];
+const bridges=[];
+const palette=['#253f33','#473d30','#443246','#304957'];
 let reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{const saved=localStorage.getItem('seasonary-reduce');if(saved!==null)reduce=saved==='true'}catch{}
 document.documentElement.classList.toggle('reduced',reduce);
@@ -53,10 +83,11 @@ games.forEach((g,i)=>{
  const land=document.createElement('div');land.className='title-land '+g.id;land.innerHTML=art(g.id);$('title-backdrop').append(land);
  const sec=document.createElement('section');sec.className='chapter '+g.id;sec.id='chapter-'+g.id;sec.setAttribute('aria-label',g.ko+' — '+g.title);
  const particles=Array.from({length:18},(_,j)=>'<i style="--x:'+((j*43+11)%100)+'%;--y:'+((j*37+7)%100)+'%;--size:'+(3+j%7)+'px;--angle:'+(j*29)+'deg;--duration:'+(8+j%8)+'s;--delay:-'+(j%11)+'s"></i>').join('');
- sec.innerHTML='<div class="stage"><div class="scene-art" aria-hidden="true">'+art(g.id)+'</div><div class="scene-tint"></div><div class="scene-dim"></div><div class="motifs" aria-hidden="true">'+particles+'</div><div class="season-scene"><div class="eyebrow">'+g.n+' / 04 · '+g.ko+'</div><h2>'+g.en+'.</h2><p>'+chapters[i].headline+'</p></div><div class="story-scene"><div class="eyebrow">'+g.ko+'</div>'+chapters[i].lines.map(t=>'<p>'+t+'</p>').join('')+'</div><div class="game-scene"><div class="eyebrow">'+g.n+' / THE GAME</div><div class="game-art">'+art(g.id)+'<span class="preview-label">CONCEPT ART</span></div><h2>'+g.title+'</h2><p class="game-genre">'+g.genre+'</p><p class="game-desc">'+g.desc+'</p><div class="game-buttons"><button class="play">'+(g.mode==='download'?'Windows 다운로드':'게임 시작')+'</button><button class="guide">조작 안내</button></div></div><div class="stage-cue scroll-cue"><span class="cue-label">계속 스크롤</span><span class="chevron" aria-hidden="true"></span></div></div>';
+ sec.innerHTML='<div class="stage"><div class="scene-art" aria-hidden="true">'+art(g.id)+'</div><div class="scene-tint"></div><div class="scene-dim"></div><div class="motifs" aria-hidden="true">'+particles+'</div><div class="season-scene"><div class="eyebrow">'+g.n+' / 04 · '+g.ko+'</div><h2>'+g.en+'.</h2><p>'+chapters[i].headline+'</p></div><div class="story-scene"><div class="eyebrow">'+g.ko+'</div>'+chapters[i].lines.map(t=>'<p>'+t+'</p>').join('')+'</div><div class="game-scene"><div class="eyebrow">'+g.n+' / THE GAME</div><div class="game-art">'+art(g.id)+'<span class="preview-label">계절 콘셉트 이미지</span></div><h2>'+g.title+'</h2><p class="game-genre">'+g.genre+'</p><p class="game-desc">'+g.desc+'</p><div class="game-buttons"><button class="play">'+(g.launch?(g.mode==='download'?'Windows 다운로드':'게임 시작'):'게임 준비 중')+'</button><button class="guide">조작 안내</button></div>'+(g.launch?'':'<p class="game-status">'+(g.mode==='download'?'Windows 실행 파일 연결 예정':'실행 파일 연결 예정')+'</p>')+'</div><div class="stage-cue scroll-cue"><span class="cue-label">계속 스크롤</span><span class="chevron" aria-hidden="true"></span></div></div>';
  $('chapters').append(sec);
  const game=sec.querySelector('.game-scene');game.querySelector('.play').onclick=()=>play(g);game.querySelector('.guide').onclick=()=>guide(g);
  scenes.push({sec,stage:sec.querySelector('.stage'),season:sec.querySelector('.season-scene'),story:sec.querySelector('.story-scene'),game,cue:sec.querySelector('.cue-label')});
+ if(i<games.length-1){const bridge=document.createElement('div');bridge.className='season-bridge';bridge.setAttribute('aria-hidden','true');bridge.style.setProperty('--bridge-from',palette[i]);bridge.style.setProperty('--bridge-to',palette[i+1]);bridge.innerHTML='<div class="bridge-art">'+art(g.id)+'</div><div class="bridge-art bridge-next">'+art(games[i+1].id)+'</div><div class="bridge-shade"></div><div class="bridge-mark">✧</div>';$('chapters').append(bridge);bridges.push(bridge);}
  const nav=document.createElement('button');nav.className=g.id;nav.setAttribute('aria-label',g.ko+' 게임 바로가기');nav.innerHTML='<span>'+g.ko+'</span><i aria-hidden="true"></i>';nav.onclick=()=>jumpGame(i);$('season-nav').append(nav);navs.push(nav)
 });
 $('ending-landscape').innerHTML='<div>'+art('winter')+'</div><div class="ending-spring">'+art('spring')+'</div>';
@@ -73,10 +104,10 @@ function layer(el,opacity,interactive){el.style.opacity=String(opacity);el.style
 let scheduled=false;
 function requestUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
 function update(){scheduled=false;if($('journey').hidden)return;let current=-1;let nearest=Infinity;const vh=window.innerHeight;scenes.forEach((o,i)=>{const rect=o.sec.getBoundingClientRect();const range=Math.max(1,o.sec.offsetHeight-o.stage.offsetHeight);const p=clamp(-rect.top/range);const d=Math.abs(rect.top+rect.height/2-vh/2);if(rect.bottom>vh*.25&&rect.top<vh*.75&&d<nearest){current=i;nearest=d}
- if(reduce){layer(o.season,1,false);layer(o.story,1,false);layer(o.game,1,true);o.stage.style.setProperty('--zoom','1.04');o.stage.style.setProperty('--dim','.2')}else{const a=1-ramp(p,.17,.31);const b=ramp(p,.26,.42)*(1-ramp(p,.53,.68));const c=ramp(p,.62,.79);layer(o.season,a,false);layer(o.story,b,false);layer(o.game,c,true);o.stage.style.setProperty('--zoom',String(1.04+p*.065));o.stage.style.setProperty('--dim',String(.12+b*.18+c*.28))}
- o.cue.textContent=p>.78?(i===3?'이야기의 끝으로':'다음 계절로'):'계속 스크롤';
-});navs.forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));const max=Math.max(1,document.documentElement.scrollHeight-vh);$('progress').style.width=(clamp(window.scrollY/max)*100)+'%';if($('ending').getBoundingClientRect().top<vh*.8)$('ending').classList.add('in-view')}
-function jumpGame(i){const o=scenes[i];if(!o)return;const y=reduce?o.game.getBoundingClientRect().top+window.scrollY-70:o.sec.getBoundingClientRect().top+window.scrollY+Math.max(0,o.sec.offsetHeight-o.stage.offsetHeight)*.91;window.scrollTo({top:y,behavior:reduce?'instant':'smooth'})}
+ if(reduce){layer(o.season,1,false);layer(o.story,1,false);layer(o.game,1,true);o.stage.style.setProperty('--zoom','1.04');o.stage.style.setProperty('--dim','.2')}else{const a=1-ramp(p,.13,.27);const b=ramp(p,.22,.36)*(1-ramp(p,.48,.61));const c=ramp(p,.56,.71);layer(o.season,a,false);layer(o.story,b,false);layer(o.game,c,true);o.stage.style.setProperty('--zoom',String(1.04+p*.065));o.stage.style.setProperty('--dim',String(.12+b*.18+c*.28))}
+ o.cue.textContent=p>.71?(i===3?'이야기의 끝으로':'다음 계절로'):'계속 스크롤';
+});bridges.forEach(b=>{const rect=b.getBoundingClientRect();const p=clamp((vh-rect.top)/(vh+rect.height));b.style.setProperty('--blend',String(ramp(p,.25,.75)));b.style.setProperty('--mark',String(Math.sin(p*Math.PI)*.7))});navs.forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));const max=Math.max(1,document.documentElement.scrollHeight-vh);$('progress').style.width=(clamp(window.scrollY/max)*100)+'%';if($('ending').getBoundingClientRect().top<vh*.8)$('ending').classList.add('in-view')}
+function jumpGame(i){const o=scenes[i];if(!o)return;const y=reduce?o.game.getBoundingClientRect().top+window.scrollY-70:o.sec.getBoundingClientRect().top+window.scrollY+Math.max(0,o.sec.offsetHeight-o.stage.offsetHeight)*.84;window.scrollTo({top:y,behavior:reduce?'instant':'smooth'})}
 function route(){const key=location.hash.slice(1)||'title';const i=games.findIndex(g=>g.id===key);const isTitle=key==='title'||(!['journey','home','collection','prologue','epilogue','project'].includes(key)&&i<0);$('title').hidden=!isTitle;$('journey').hidden=isTitle;window.scrollTo(0,0);if(!isTitle){$('ending').classList.add('armed');$('ending').classList.remove('in-view');requestAnimationFrame(()=>{if(i>=0)jumpGame(i);else if(key==='epilogue')$('ending').scrollIntoView();else if(key==='project')credits();requestUpdate()})}}
-window.addEventListener('scroll',requestUpdate,{passive:true});window.addEventListener('resize',requestUpdate);window.addEventListener('hashchange',route);route();
+window.addEventListener('scroll',requestUpdate,{passive:true});window.addEventListener('resize',requestUpdate);window.visualViewport?.addEventListener('resize',requestUpdate);window.addEventListener('hashchange',route);route();
 </script></body></html>
