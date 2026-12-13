@@ -56,15 +56,82 @@ dialog{background:#f5f1e7;color:#26332a;border:1px solid #d7d7c8;border-radius:4
 .guide-controls kbd{justify-self:start;white-space:normal;word-break:keep-all}.guide-note{font-size:12px}
 dialog{overflow-y:auto;overscroll-behavior:contain}dialog form{position:sticky;bottom:-28px;padding:12px 0;background:#f5f1e7}
 @media(max-width:450px){dialog{padding:18px}.guide-controls .control-row{grid-template-columns:minmax(95px,1fr) 1.2fr;gap:7px}dialog form{bottom:-18px}}
+
+/* Continuous world: a single landscape, actual scroll-flow content, and a travelling camera. */
+.journey{isolation:isolate;background:#18251f}
+.journey-world{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#23362d}
+.journey-world svg{display:block;width:100%;height:100%}
+.journey-world:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#111c2355,transparent 27%,transparent 46%,#101c24a0 100%);box-shadow:inset 0 0 100px #101c2330}
+#journey .intro,#journey #chapters,#journey .ending{position:relative;z-index:1;background:transparent}
+#journey .intro{isolation:auto;min-height:100svh;overflow:visible}
+#journey .intro:before,#journey .ending:before{display:none}
+.intro-content{text-shadow:0 3px 28px #142a20a0}
+#journey .chapter{height:auto;min-height:0;background:none;position:relative}
+.travel-beat{position:relative;min-height:84svh;display:flex;align-items:center;padding:90px clamp(28px,9vw,150px);pointer-events:none}
+.travel-beat .travel-copy{max-width:620px;pointer-events:auto;text-shadow:0 3px 28px #17201dba}
+.travel-beat .eyebrow{font-size:11px;color:var(--light);letter-spacing:.26em}
+.travel-season{align-items:flex-start;padding-top:clamp(105px,18vh,190px);min-height:90svh}
+.travel-season h2{font:italic clamp(67px,12vw,170px)/1 var(--serif);letter-spacing:-.07em;margin:6px 0 14px;color:#fff8e8}
+.travel-season p{font-size:clamp(16px,2vw,24px);letter-spacing:.02em;margin:0;color:#fff8e8}
+.travel-story{min-height:78svh;align-items:flex-end;padding-bottom:14svh;justify-content:flex-start}
+.travel-story .travel-copy{padding:20px 25px;border-left:2px solid var(--season);background:linear-gradient(90deg,#17221ecc,#18251f00);max-width:650px}
+.travel-story p{font-size:clamp(17px,2.2vw,30px);line-height:1.8;letter-spacing:-.035em;word-break:keep-all;margin:4px 0}
+.travel-game{min-height:112svh;align-items:center;justify-content:flex-end;padding-top:12svh;padding-bottom:12svh}
+.travel-game .travel-copy{width:min(490px,45vw);padding:clamp(20px,3vw,38px);background:linear-gradient(145deg,#16251fe8,#17241ed0);border:1px solid #f6f1d54a;box-shadow:0 18px 75px #14201c50;backdrop-filter:blur(9px);border-radius:4px;text-shadow:none}
+.travel-game .game-art{height:clamp(100px,22svh,210px);width:100%;margin:12px 0 16px;position:relative;overflow:hidden;border:1px solid #fff2}
+.travel-game h2{font-size:clamp(32px,4.8vw,65px);line-height:1.1;letter-spacing:-.065em;margin:0 0 10px;word-break:keep-all}
+.travel-game .game-genre{font-size:11px;color:var(--light);margin:0 0 9px;letter-spacing:.08em}
+.travel-game .game-desc{font-size:14px;color:#fff6e7;line-height:1.7;margin:0 0 17px;word-break:keep-all}
+.travel-game .game-buttons{justify-content:flex-start}
+.travel-game .game-status{color:#fff5dfb0}
+.travel-game .game-art .preview-label{background:#14241fcc}
+.travel-game .game-art svg{object-fit:cover}
+.travel-game .eyebrow{margin-bottom:6px}
+.travel-chapter-marker{font-size:10px;letter-spacing:.18em;color:#fff7e3aa}
+.travel-link{min-height:52svh;display:grid;place-items:end start;padding:30px 9vw 13svh;pointer-events:none}
+.travel-link span{font-size:12px;letter-spacing:.18em;color:#fff7e4d9;text-shadow:0 2px 12px #0009}
+#journey .ending{isolation:auto;min-height:120svh;padding:90px 24px 70px;text-shadow:0 3px 20px #17241b9e}
+.ending-content{background:radial-gradient(ellipse,#15251b96,transparent 75%);padding:20px}
+.journey-world .world-motion{will-change:transform}
+.reduced .journey-world{display:none}
+.reduced #journey .intro{background:#263e34}
+.reduced #journey .chapter{background:var(--shade)}
+.reduced .travel-beat{min-height:0;padding:38px 24px;justify-content:center;align-items:center}
+.reduced .travel-season{padding-top:85px}
+.reduced .travel-game{padding-bottom:85px}
+.reduced .travel-game .travel-copy{width:min(650px,100%)}
+.reduced .travel-link{display:none}
+.reduced #journey .ending{background:#263e34}
+@media(max-width:700px){
+.travel-beat{padding-left:22px;padding-right:37px}
+.travel-season{padding-top:18svh;min-height:85svh}
+.travel-story{min-height:73svh;padding-bottom:15svh}
+.travel-story .travel-copy{padding:14px 17px}
+.travel-game{min-height:100svh;align-items:flex-end;padding-bottom:12svh}
+.travel-game .travel-copy{width:min(100%,430px);padding:19px;background:linear-gradient(145deg,#17251fe9,#17241ee6)}
+.travel-game .game-art{height:clamp(95px,19svh,150px)}
+.travel-game .game-desc{font-size:13px}
+.travel-link{min-height:42svh}
+}
+@media(max-height:520px) and (orientation:landscape){
+.travel-beat{padding-top:65px;padding-bottom:40px}
+.travel-season{min-height:92svh}
+.travel-game{min-height:145svh}
+.travel-game .travel-copy{width:min(470px,48vw);padding:17px}
+.travel-game .game-art{display:none}
+.travel-game h2{font-size:32px}
+.travel-story p{font-size:18px}
+}
+
 </style></head><body>
 <main>
 <section id="title" class="screen title-screen" aria-label="게임 타이틀"><div class="title-backdrop" id="title-backdrop" aria-hidden="true"></div><div class="corner">GAME FACTORY</div><div class="title-content"><div class="title-kicker">FOUR SEASONS</div><h1 class="logo">Season<i>ary</i>.</h1><div class="ornament" aria-hidden="true"><span class="spring"></span><span class="summer"></span>✧<span class="autumn"></span><span class="winter"></span></div><nav class="title-menu" aria-label="타이틀 메뉴"><button class="start" id="start">시작하기</button><button id="title-settings">설정</button><button id="title-credits">제작진</button></nav></div><div class="copyright">© 2026 GAME FACTORY</div></section>
-<div id="journey" class="journey" hidden>
+<div id="journey" class="journey" hidden><div class="journey-world" id="journey-world" aria-hidden="true"></div>
 <div class="journey-progress" aria-hidden="true"><span id="progress"></span></div><nav class="journey-nav" aria-label="사이트 메뉴"><button class="mini-logo" id="return-title" aria-label="타이틀로 돌아가기">Seasonary.</button><div class="nav-right"><button id="journey-settings">설정</button></div></nav>
 <nav class="season-nav" id="season-nav" aria-label="계절 바로 이동"></nav>
 <section class="intro" id="intro"><div class="intro-content"><div class="eyebrow">PROLOGUE</div><h1>하나의 해가<br>시작되었다.</h1><p>계절이 바뀔 때마다,<br>서로 다른 이야기가 펼쳐진다.</p></div><div class="scroll-cue">스크롤하여 이야기를 시작하세요<span class="chevron" aria-hidden="true"></span></div></section>
 <div id="chapters"></div>
-<section id="ending" class="ending" aria-labelledby="ending-title"><div class="ending-landscape" id="ending-landscape" aria-hidden="true"></div><div class="ending-content"><p>봄에 깨어난 생명,</p><p>잠들지 못했던 여름밤과 가을의 악몽.</p><p>길었던 겨울도 어느새 끝을 향해 간다.</p><div class="ending-mark" aria-hidden="true">✧</div><p>눈이 녹고, 작은 싹이 돋아났다.</p><h2 id="ending-title">그리고, 다시 봄.</h2><div class="ending-sign">Seasonary.</div><div class="ending-credit">GAME FACTORY · 2026</div><div class="ending-actions"><button id="back-title">타이틀로</button><button id="ending-credits">제작진</button></div></div></section>
+<section id="ending" class="ending" aria-labelledby="ending-title"><div class="ending-content"><p>봄에 깨어난 생명,</p><p>잠들지 못했던 여름밤과 가을의 악몽.</p><p>길었던 겨울도 어느새 끝을 향해 간다.</p><div class="ending-mark" aria-hidden="true">✧</div><p>눈이 녹고, 작은 싹이 돋아났다.</p><h2 id="ending-title">그리고, 다시 봄.</h2><div class="ending-sign">Seasonary.</div><div class="ending-credit">GAME FACTORY · 2026</div><div class="ending-actions"><button id="back-title">타이틀로</button><button id="ending-credits">제작진</button></div></div></section>
 </div>
 </main><audio id="site-bgm" loop preload="none" src="https://opengameart.org/sites/default/files/first_light_particles_0.wav"></audio><button type="button" id="sound-toggle" class="sound-toggle" data-off="true" aria-label="배경음악 재생" aria-pressed="false" title="배경음악 재생"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g class="waves"><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><path class="slash" d="m16 9 5 6m0-6-5 6"/></svg></button><dialog id="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div><form method="dialog"><button>닫기</button></form></dialog>
 <script>
@@ -290,25 +357,58 @@ const chapters=[
 {headline:'악몽이 찾아오는 계절',lines:['여름의 열기가 사라지고 낙엽이 쌓일 무렵,','즐거웠던 축제가 낯선 악몽으로 변했다.']},
 {headline:'살아남아야 할 시간',lines:['마지막 낙엽마저 떨어지고, 세상은 눈으로 뒤덮였다.','다시 봄을 맞이하기 위해, 이 겨울을 살아남아야 한다.']}
 ];
-const scenes=[];
-const navs=[];
-const bridges=[];
-const palette=['#253f33','#473d30','#443246','#304957'];
+
+const scenes=[],navs=[];
 let reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{const saved=localStorage.getItem('seasonary-reduce');if(saved!==null)reduce=saved==='true'}catch{}
 document.documentElement.classList.toggle('reduced',reduce);
+
+function buildWorld(){
+ const sky=['#cfddbf','#f1d28b','#51455f','#c3d7df','#e2e9c7'];
+ const far=['#9dbb99','#bc9c75','#6e5b73','#8fa9b7','#b0c8a0'];
+ const mid=['#71967b','#9d8560','#564659','#758d9d','#81a086'];
+ const ground=['#577b62','#826c50','#4a394b','#a8bec7','#789b73'];
+ const leaf=['#e6b3ba','#a6b66e','#c17c4e','#b6cbd0','#e8c1c5'];
+ const trunks=['#526b50','#62543b','#503948','#536c76','#5a7556'];
+ const stops=[0,.24,.43,.65,.83,1];
+ const gradient=(id,cs)=>'<linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="-900" x2="7900" y1="0" y2="0">'+cs.map((c,i)=>'<stop offset="'+(i/(cs.length-1))+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+ const rng=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+ function region(x){return Math.max(0,Math.min(4,Math.floor((x-300)/1400)))}
+ function tree(x,y,size,k,front=false){
+  const c=trunks[k],l=leaf[k],f=k===3?'#e1ebed':l;
+  if(k===3)return '<g transform="translate('+x+' '+y+') scale('+size+')"><path d="M-5 0V-128H5V0" fill="'+c+'"/><path d="M0-140L-43-66H-24L-53-26H53L24-66H43Z" fill="#6e8b92"/><path d="M0-140L-43-66L-15-75L0-94L18-75L43-66ZM-53-26L-23-43L0-54L25-43L53-26Z" fill="#e6eef0"/></g>';
+  return '<g transform="translate('+x+' '+y+') scale('+size+')"><path d="M-7 0Q-1-45-5-99L5-115Q8-55 8 0ZM0-58L-43-88L-39-96L4-70ZM3-73L37-110L43-104L6-62Z" fill="'+c+'"/>'+[-38,-13,20,43].map((d,j)=>'<ellipse cx="'+d+'" cy="'+(-104-(j%2)*18)+'" rx="'+(34+j%2*7)+'" ry="'+(31+j%2*5)+'" fill="'+f+'" opacity="'+(j%2?.9:1)+'"/>').join('')+'<ellipse cy="-132" rx="36" ry="31" fill="'+f+'"/></g>';
+ }
+ let distant='',middle='',near='',details='';
+ for(let i=0;i<65;i++){const x=-900+i*145,k=region(x),y=390+rng(i+12)*42;distant+='<path d="M'+(x-170)+' '+y+'Q'+(x-65)+' '+(y-100-rng(i)*75)+' '+(x+10)+' '+(y-118)+'Q'+(x+88)+' '+(y-55)+' '+(x+170)+' '+y+'V560H'+(x-170)+'Z" fill="'+far[k]+'" opacity=".76"/>'}
+ for(let i=0;i<62;i++){const x=-700+i*148,k=region(x);middle+=tree(x,460+rng(i+1)*35,.52+rng(i+3)*.48,k)}
+ for(let i=0;i<75;i++){const x=-800+i*124,k=region(x),y=676+rng(i+11)*72;near+='<g transform="translate('+x+' '+y+')"><path d="M0 50Q-20 0-17-19Q-4-10 3 26Q8-12 28-29Q32 6 12 50Z" fill="'+trunks[k]+'" opacity=".9"/><ellipse cy="26" rx="'+(25+rng(i)*16)+'" ry="12" fill="'+leaf[k]+'" opacity=".5"/></g>';if(i%4===0&&[0,4].includes(k))details+='<g transform="translate('+x+' '+(530+rng(i)*55)+')"><path d="M0 16V-9" stroke="#43694d" stroke-width="2"/><circle cy="-10" r="6" fill="#f5d9d3"/><circle cy="-10" r="2" fill="#dcb772"/></g>'}
+ const house=(x,y,k,kind)=>{
+  const w=kind==='lab'?295:250,h=kind==='lab'?175:192;
+  const wall=kind==='lab'?'#e1dfc3':'#b78c65',roof=kind==='lab'?'#577e77':'#594d53';
+  return '<g transform="translate('+x+' '+y+')"><ellipse cy="10" rx="'+(w*.7)+'" ry="22" fill="#263d34" opacity=".22"/><rect x="'+(-w/2)+'" y="'+(-h)+'" width="'+w+'" height="'+h+'" rx="4" fill="'+wall+'"/><path d="M'+(-w/2-22)+' '+(-h)+'L0 '+(-h-88)+' '+(w/2+22)+' '+(-h)+'Z" fill="'+roof+'"/><path d="M'+(-w/2-22)+' '+(-h)+'H'+(w/2+22)+'" stroke="#e9d9bd" stroke-width="6"/><rect x="-30" y="-88" width="60" height="88" rx="3" fill="#3d5554"/><circle cx="18" cy="-44" r="3" fill="#f6d6a0"/>'+[-88,88].map(a=>'<g transform="translate('+a+' -108)"><rect x="-35" y="-35" width="70" height="70" rx="4" fill="#3c5156" stroke="#eee1b8" stroke-width="5"/><rect x="-28" y="-28" width="56" height="56" fill="'+(kind==='lab'?'#a6d1c9':'#f6d891')+'"/><path d="M0-29V29M-29 0H29" stroke="#e8e2bf" stroke-width="4"/></g>').join('')+(kind==='lab'?'<rect x="-72" y="-166" width="144" height="27" rx="3" fill="#58746b"/><text y="-147" text-anchor="middle" font-size="12" fill="#f7edd2" letter-spacing="3">RESEARCH LAB</text>':'<rect x="45" y="-240" width="31" height="62" fill="#816760"/>')+'</g>'
+ };
+ const pumpkin=(x,y,z)=>'<g transform="translate('+x+' '+y+') scale('+z+')"><path d="M0-28q0-15 9-16" stroke="#647958" stroke-width="5" fill="none"/><ellipse rx="35" ry="26" fill="#ad663e"/><ellipse rx="23" ry="26" fill="#d18b45"/><ellipse rx="12" ry="26" fill="#e4a352"/><path d="M-23-7l14-5-4 15ZM23-7l-14-5 4 15ZM-17 10q17 14 34 0" fill="#513a3c"/></g>';
+ const car='<g transform="translate(5540 512)"><ellipse cx="0" cy="12" rx="145" ry="21" fill="#526d79" opacity=".35"/><path d="M-138-13L-125-57L-79-70L-39-123H53L98-65L131-52L139-13Z" fill="#526d7c" stroke="#a5bcc5" stroke-width="3"/><path d="M-63-71L-30-111H-4V-71ZM8-111H45L77-71H8Z" fill="#b8d0d8"/><rect x="-130" y="-46" width="18" height="13" rx="3" fill="#f6e2a3"/><rect x="113" y="-43" width="16" height="12" rx="3" fill="#c87c74"/><path d="M-104-69Q-64-80-39-126L51-125L87-76" stroke="#edf4f3" stroke-width="11" fill="none" stroke-linecap="round"/>'+[-89,91].map(x=>'<circle cx="'+x+'" cy="-10" r="29" fill="#344653"/><circle cx="'+x+'" cy="-10" r="13" fill="#9eb2bd"/>').join('')+'</g>';
+ let city='';for(let i=0;i<7;i++){let x=5000+i*155,h=120+rng(i+44)*135;city+='<g transform="translate('+x+' 455)"><rect x="-61" y="'+(-h)+'" width="122" height="'+h+'" fill="#718b99"/><path d="M-65 '+(-h)+'H65" stroke="#e4ecee" stroke-width="9"/>'+Array.from({length:Math.floor(h/33)},(_,j)=>[-35,5,35].map(a=>'<rect x="'+a+'" y="'+(-h+16+j*32)+'" width="15" height="17" fill="#b1c5ca" opacity=".7"/>').join('')).join('')+'</g>'}
+ const festival='<g transform="translate(4120 484)"><path d="M-160 0V-195M160 0V-195" stroke="#765951" stroke-width="13"/><path d="M-177-190Q0-320 177-190" fill="none" stroke="#b78b68" stroke-width="18"/><path d="M-168-186Q0-297 168-186" stroke="#e4b17c" stroke-width="3" fill="none"/><rect x="-94" y="-218" width="188" height="35" rx="5" fill="#503d4f"/><text y="-195" fill="#f2d7aa" font-size="15" text-anchor="middle" letter-spacing="3">HALLOWEEN</text>'+Array.from({length:9},(_,i)=>'<circle cx="'+(-144+i*36)+'" cy="'+(-201-48*Math.sin(i*Math.PI/8))+'" r="5" fill="#f3c47c"/>').join('')+'</g>';
+ const pond='<ellipse cx="1120" cy="551" rx="260" ry="68" fill="#779f9a"/><ellipse cx="1120" cy="551" rx="218" ry="49" fill="none" stroke="#c7ded1" stroke-width="2" opacity=".6"/>'+Array.from({length:8},(_,i)=>'<g transform="translate('+(940+i*52)+' '+(535+rng(i)*42)+')"><path d="M0 0L17-7A20 10 0 1 1 10-9Z" fill="#527f62"/>'+(i%2===0?'<ellipse cy="-10" rx="7" ry="13" fill="#e9bfc8"/><ellipse cy="-10" rx="13" ry="5" fill="#f0ccd0"/>':'')+'</g>').join('');
+ const seed='<g transform="translate(6910 530)"><ellipse cy="8" rx="38" ry="9" fill="#5b7b60" opacity=".55"/><path d="M0 0Q-2-30 0-62" stroke="#487b4d" stroke-width="5" fill="none"/><path d="M0-32Q-45-64-49-35Q-20-11 0-32M0-49Q36-84 45-57Q23-33 0-49" fill="#88ab65"/></g>';
+ return '<svg id="world-svg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>'+gradient('worldSky',sky)+gradient('worldFar',far)+gradient('worldGround',ground)+'<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0dcc0" stop-opacity=".8"/><stop offset="1" stop-color="#ac9b7b"/></linearGradient><radialGradient id="sunGlow"><stop stop-color="#fff5ce" stop-opacity=".7"/><stop offset="1" stop-color="#fff5ce" stop-opacity="0"/></radialGradient></defs><rect x="-1200" y="-100" width="10100" height="950" fill="url(#worldSky)"/><g id="world-far" class="world-motion">'+[750,2400,4020,5600,7100].map((x,i)=>'<circle cx="'+x+'" cy="'+(125+i%2*28)+'" r="125" fill="url(#sunGlow)"/><circle cx="'+x+'" cy="'+(125+i%2*28)+'" r="'+(i===2?40:56)+'" fill="'+(i===2?'#e7bc91':'#f6e9c3')+'" opacity=".8"/>').join('')+distant+'</g><path d="M-1200 432Q0 410 700 437T2100 430T3500 445T4900 434T6300 448T8900 430V850H-1200Z" fill="url(#worldGround)"/><g id="world-mid" class="world-motion">'+middle+city+'</g><path d="M-1200 576Q-200 543 700 573T2100 565T3500 574T4900 556T6300 581T8900 568" stroke="#ad9e88" stroke-width="55" fill="none" opacity=".7"/><path d="M-1200 576Q-200 543 700 573T2100 565T3500 574T4900 556T6300 581T8900 568" stroke="#e8dfc7" stroke-width="36" fill="none" opacity=".68"/><g id="world-landmarks">'+pond+house(1400,510,0,'lab')+house(2780,512,1,'home')+festival+pumpkin(3910,522,1.2)+pumpkin(4250,524,1.1)+pumpkin(4380,542,.65)+car+seed+details+'</g><g id="world-near" class="world-motion">'+near+tree(530,745,1.7,0,true)+tree(1930,760,1.9,1,true)+tree(3350,755,1.7,2,true)+tree(4750,755,1.8,3,true)+tree(6350,760,1.65,4,true)+'</g></svg>'
+}
+$('journey-world').innerHTML=buildWorld();
+const worldSvg=$('world-svg'),worldFar=$('world-far'),worldMid=$('world-mid'),worldNear=$('world-near');
+
+const centers=[1400,2780,4120,5540];
 games.forEach((g,i)=>{
  const land=document.createElement('div');land.className='title-land '+g.id;land.innerHTML=art(g.id);$('title-backdrop').append(land);
  const sec=document.createElement('section');sec.className='chapter '+g.id;sec.id='chapter-'+g.id;sec.setAttribute('aria-label',g.ko+' — '+g.title);
- const particles=Array.from({length:18},(_,j)=>'<i style="--x:'+((j*43+11)%100)+'%;--y:'+((j*37+7)%100)+'%;--size:'+(3+j%7)+'px;--angle:'+(j*29)+'deg;--duration:'+(8+j%8)+'s;--delay:-'+(j%11)+'s"></i>').join('');
- sec.innerHTML='<div class="stage"><div class="scene-art" aria-hidden="true">'+art(g.id)+'</div><div class="scene-tint"></div><div class="scene-dim"></div><div class="motifs" aria-hidden="true">'+particles+'</div><div class="season-scene"><div class="eyebrow">'+g.n+' / 04 · '+g.ko+'</div><h2>'+g.en+'.</h2><p>'+chapters[i].headline+'</p></div><div class="story-scene"><div class="eyebrow">'+g.ko+'</div>'+chapters[i].lines.map(t=>'<p>'+t+'</p>').join('')+'</div><div class="game-scene"><div class="eyebrow">'+g.n+' / THE GAME</div><div class="game-art">'+art(g.id)+'<span class="preview-label">계절 콘셉트 이미지</span></div><h2>'+g.title+'</h2><p class="game-genre">'+g.genre+'</p><p class="game-desc">'+g.desc+'</p><div class="game-buttons"><button class="play">'+(g.launch?(g.mode==='download'?'Windows 다운로드':'게임 시작 ↗'):(g.mode==='download'?'공개 준비 중':'게임 연결 예정'))+'</button><button class="guide">플레이 가이드</button></div>'+(g.launch?'':'<p class="game-status">'+g.status+'</p>')+'</div><div class="stage-cue scroll-cue"><span class="cue-label">계속 스크롤</span><span class="chevron" aria-hidden="true"></span></div></div>';
+ sec.innerHTML='<div class="travel-beat travel-season"><div class="travel-copy"><div class="eyebrow">'+g.n+' / 04 · '+g.ko+'</div><h2>'+g.en+'.</h2><p>'+chapters[i].headline+'</p></div></div><div class="travel-beat travel-story"><div class="travel-copy">'+chapters[i].lines.map(t=>'<p>'+t+'</p>').join('')+'</div></div><div class="travel-beat travel-game" id="game-'+g.id+'"><div class="travel-copy"><div class="eyebrow">'+g.n+' / THE GAME</div><div class="game-art">'+art(g.id)+'<span class="preview-label">계절 콘셉트 이미지</span></div><h2>'+g.title+'</h2><p class="game-genre">'+g.genre+'</p><p class="game-desc">'+g.desc+'</p><div class="game-buttons"><button class="play">'+(g.launch?(g.mode==='download'?'Windows 다운로드':'게임 시작 ↗'):(g.mode==='download'?'공개 준비 중':'게임 연결 예정'))+'</button><button class="guide">플레이 가이드</button></div>'+(g.launch?'':'<p class="game-status">'+g.status+'</p>')+'</div></div>'+(i<3?'<div class="travel-link" aria-hidden="true"><span>다음 계절로  ↓</span></div>':'<div class="travel-link" aria-hidden="true"><span>이야기의 끝으로  ↓</span></div>');
  $('chapters').append(sec);
- const game=sec.querySelector('.game-scene');game.querySelector('.play').onclick=()=>play(g);game.querySelector('.guide').onclick=()=>guide(g);
- scenes.push({sec,stage:sec.querySelector('.stage'),season:sec.querySelector('.season-scene'),story:sec.querySelector('.story-scene'),game,cue:sec.querySelector('.cue-label')});
- if(i<games.length-1){const bridge=document.createElement('div');bridge.className='season-bridge';bridge.setAttribute('aria-hidden','true');bridge.style.setProperty('--bridge-from',palette[i]);bridge.style.setProperty('--bridge-to',palette[i+1]);bridge.innerHTML='<div class="bridge-art">'+art(g.id)+'</div><div class="bridge-art bridge-next">'+art(games[i+1].id)+'</div><div class="bridge-shade"></div><div class="bridge-mark">✧</div>';$('chapters').append(bridge);bridges.push(bridge);}
+ const game=sec.querySelector('.travel-game');game.querySelector('.play').onclick=()=>play(g);game.querySelector('.guide').onclick=()=>guide(g);
+ scenes.push({sec,season:sec.querySelector('.travel-season'),story:sec.querySelector('.travel-story'),game,link:sec.querySelector('.travel-link')});
  const nav=document.createElement('button');nav.className=g.id;nav.setAttribute('aria-label',g.ko+' 게임 바로가기');nav.innerHTML='<span>'+g.ko+'</span><i aria-hidden="true"></i>';nav.onclick=()=>jumpGame(i);$('season-nav').append(nav);navs.push(nav)
 });
-$('ending-landscape').innerHTML='<div>'+art('winter')+'</div><div class="ending-spring">'+art('spring')+'</div>';
 function modal(title,body){$('dialog-title').textContent=title;$('dialog-body').innerHTML=body;if(!$('dialog').open)$('dialog').showModal()}
 function play(g){if(g.launch){bgm.pause();window.open(g.launch,'_blank','noopener,noreferrer');return}modal(g.title,'<p>'+g.status+'</p>')}
 function guide(g){modal(g.title+' · 플레이 가이드','<div class="guide-meta"><span>'+g.genre+'</span><span>'+g.platform+'</span></div><p>'+g.core+'</p><div class="guide-goal"><strong>플레이 목표</strong><p>'+g.goal+'</p></div><p class="guide-content">'+g.content+'</p><h3>플레이 방법</h3><ol class="guide-steps">'+g.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol><h3>조작법</h3><div class="guide-controls">'+g.controls.map(([k,v])=>'<div class="control-row"><kbd>'+k+'</kbd><span>'+v+'</span></div>').join('')+'</div><p class="guide-note">'+g.note+'</p>')}
@@ -333,14 +433,43 @@ $('title-settings').onclick=$('journey-settings').onclick=settings;$('title-cred
 $('start').onclick=()=>{startAudio();location.hash='journey'};$('return-title').onclick=$('back-title').onclick=()=>location.hash='title';
 function clamp(v){return Math.min(1,Math.max(0,v))}
 function ramp(v,a,b){return clamp((v-a)/(b-a))}
-function layer(el,opacity,interactive){el.style.opacity=String(opacity);el.style.transform='translateY('+((1-opacity)*16)+'px)';el.style.visibility=opacity>.025?'visible':'hidden';el.style.pointerEvents=interactive&&opacity>.8?'auto':'none';el.setAttribute('aria-hidden',String(opacity<.08));if(interactive)el.querySelectorAll('button').forEach(b=>{b.tabIndex=opacity>.8?0:-1})}
+
 let scheduled=false;
 function requestUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
-function update(){scheduled=false;if($('journey').hidden)return;let current=-1;let nearest=Infinity;const vh=window.innerHeight;scenes.forEach((o,i)=>{const rect=o.sec.getBoundingClientRect();const range=Math.max(1,o.sec.offsetHeight-o.stage.offsetHeight);const p=clamp(-rect.top/range);const d=Math.abs(rect.top+rect.height/2-vh/2);if(rect.bottom>vh*.25&&rect.top<vh*.75&&d<nearest){current=i;nearest=d}
- if(reduce){layer(o.season,1,false);layer(o.story,1,false);layer(o.game,1,true);o.stage.style.setProperty('--zoom','1.04');o.stage.style.setProperty('--dim','.2')}else{const a=1-ramp(p,.13,.27);const b=ramp(p,.22,.36)*(1-ramp(p,.48,.61));const c=ramp(p,.56,.71);layer(o.season,a,false);layer(o.story,b,false);layer(o.game,c,true);o.stage.style.setProperty('--zoom',String(1.04+p*.065));o.stage.style.setProperty('--dim',String(.12+b*.18+c*.28))}
- o.cue.textContent=p>.71?(i===3?'이야기의 끝으로':'다음 계절로'):'계속 스크롤';
-});bridges.forEach(b=>{const rect=b.getBoundingClientRect();const p=clamp((vh-rect.top)/(vh+rect.height));b.style.setProperty('--blend',String(ramp(p,.25,.75)));b.style.setProperty('--mark',String(Math.sin(p*Math.PI)*.7))});navs.forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));const max=Math.max(1,document.documentElement.scrollHeight-vh);$('progress').style.width=(clamp(window.scrollY/max)*100)+'%';if($('ending').getBoundingClientRect().top<vh*.8)$('ending').classList.add('in-view')}
-function jumpGame(i){const o=scenes[i];if(!o)return;const y=reduce?o.game.getBoundingClientRect().top+window.scrollY-70:o.sec.getBoundingClientRect().top+window.scrollY+Math.max(0,o.sec.offsetHeight-o.stage.offsetHeight)*.84;window.scrollTo({top:y,behavior:reduce?'instant':'smooth'})}
+function cameraAt(x,z,vh){
+ const ratio=window.innerWidth/Math.max(1,vh),h=720/z,w=h*ratio;
+ // Foreground passes faster; far hills drift more slowly. All are in the same world.
+ const drift=(x-700)/5600;
+ worldFar.setAttribute('transform','translate('+(drift*170)+' 0)');
+ worldMid.setAttribute('transform','translate('+(drift*65)+' 0)');
+ worldNear.setAttribute('transform','translate('+(-drift*240)+' 0)');
+ const y=(720-h)*.65;
+ worldSvg.setAttribute('viewBox',[x-w/2,y,w,h].join(' '));
+}
+function update(){
+ scheduled=false;if($('journey').hidden)return;
+ const vh=window.innerHeight,sy=window.scrollY,probe=sy+vh*.5,wide=window.innerWidth>700;
+ const at=el=>el.getBoundingClientRect().top+sy+el.offsetHeight*.5;
+ const pts=[{y:at($('intro')),x:570,z:1}];
+ let current=-1;
+ scenes.forEach((o,i)=>{
+ const x=centers[i],rect=o.sec.getBoundingClientRect();
+ if(rect.top<vh*.55&&rect.bottom>vh*.55)current=i;
+ pts.push({y:at(o.season),x:x-600,z:1},{y:at(o.story),x:x-280,z:1.06},{y:at(o.game),x:x+(wide?220:0),z:wide?1.19:1.1},{y:at(o.link),x:x+440,z:1.01});
+ });
+ pts.push({y:at($('ending')),x:6910,z:1.08});
+ let from=pts[0],to=pts[0];
+ for(let i=1;i<pts.length;i++){to=pts[i];if(probe<=to.y){from=pts[i-1];break}from=to}
+ const t=from===to?0:clamp((probe-from.y)/Math.max(1,to.y-from.y));
+ // A linear pan with gently eased zoom, reversible at every scroll position.
+ const smooth=t*t*(3-2*t);
+ if(!reduce)cameraAt(from.x+(to.x-from.x)*t,from.z+(to.z-from.z)*smooth,vh);
+ navs.forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
+ const max=Math.max(1,document.documentElement.scrollHeight-vh);
+ $('progress').style.width=(clamp(sy/max)*100)+'%';
+ if($('ending').getBoundingClientRect().top<vh*.8)$('ending').classList.add('in-view');
+}
+function jumpGame(i){const o=scenes[i];if(!o)return;const y=o.game.getBoundingClientRect().top+window.scrollY+Math.max(0,(o.game.offsetHeight-window.innerHeight)/2);window.scrollTo({top:y,behavior:reduce?'instant':'smooth'})}
 function route(){const key=location.hash.slice(1)||'title';const i=games.findIndex(g=>g.id===key);const isTitle=key==='title'||(!['journey','home','collection','prologue','epilogue','project'].includes(key)&&i<0);$('title').hidden=!isTitle;$('journey').hidden=isTitle;window.scrollTo(0,0);if(!isTitle){$('ending').classList.add('armed');$('ending').classList.remove('in-view');requestAnimationFrame(()=>{if(i>=0)jumpGame(i);else if(key==='epilogue')$('ending').scrollIntoView();else if(key==='project')credits();requestUpdate()})}}
 window.addEventListener('scroll',requestUpdate,{passive:true});window.addEventListener('resize',requestUpdate);window.visualViewport?.addEventListener('resize',requestUpdate);window.addEventListener('hashchange',route);route();
 </script></body></html>
