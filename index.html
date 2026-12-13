@@ -38,6 +38,12 @@ dialog{background:#f5f1e7;color:#26332a;border:1px solid #d7d7c8;border-radius:4
 @media(max-width:600px){.chapter{height:235svh}.season-bridge{height:35svh;min-height:140px}.game-scene{max-width:calc(100% - 58px)}.game-scene .game-art{width:min(330px,65vw);height:clamp(100px,23svh,190px)}}
 @media(max-height:520px) and (orientation:landscape){.game-scene .game-art,.reduced .game-scene .game-art{display:none}.game-scene h2{font-size:35px}.game-status{margin-top:5px}.season-bridge{min-height:120px}}
 
+
+/* Shared soundtrack controls */
+.sound-toggle{position:fixed;z-index:31;right:clamp(16px,4vw,60px);bottom:clamp(16px,3vw,30px);width:44px;height:44px;display:grid;place-items:center;background:#14241e9c;border:1px solid #fff5;border-radius:50%;color:#fff8e5;backdrop-filter:blur(8px);padding:0}
+.sound-toggle svg{width:21px;height:21px}.sound-toggle:hover{background:#253f33}.sound-toggle[data-off="true"]{opacity:.72}.sound-toggle .slash{display:none}.sound-toggle[data-off="true"] .slash{display:block}.sound-toggle[data-off="true"] .waves{display:none}
+.audio-settings{border-top:1px solid #d9d9cc;margin-top:18px;padding-top:15px}.audio-settings label{display:flex;align-items:center;gap:9px}.audio-settings input[type="range"]{width:100%;accent-color:#577658;margin:8px 0}.audio-settings .audio-state{font-size:12px;min-height:20px;margin:4px 0;color:#58665b}.music-credit{font-size:12px}.music-credit a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.sound-toggle{right:12px;bottom:12px;width:40px;height:40px}}
 </style></head><body>
 <main>
 <section id="title" class="screen title-screen" aria-label="게임 타이틀"><div class="title-backdrop" id="title-backdrop" aria-hidden="true"></div><div class="corner">GAME FACTORY</div><div class="title-content"><div class="title-kicker">FOUR SEASONS</div><h1 class="logo">Season<i>ary</i>.</h1><div class="ornament" aria-hidden="true"><span class="spring"></span><span class="summer"></span>✧<span class="autumn"></span><span class="winter"></span></div><nav class="title-menu" aria-label="타이틀 메뉴"><button class="start" id="start">시작하기</button><button id="title-settings">설정</button><button id="title-credits">제작진</button></nav></div><div class="copyright">© 2026 GAME FACTORY</div></section>
@@ -48,7 +54,7 @@ dialog{background:#f5f1e7;color:#26332a;border:1px solid #d7d7c8;border-radius:4
 <div id="chapters"></div>
 <section id="ending" class="ending" aria-labelledby="ending-title"><div class="ending-landscape" id="ending-landscape" aria-hidden="true"></div><div class="ending-content"><p>봄에 깨어난 생명,</p><p>잠들지 못했던 여름밤과 가을의 악몽.</p><p>길었던 겨울도 어느새 끝을 향해 간다.</p><div class="ending-mark" aria-hidden="true">✧</div><p>눈이 녹고, 작은 싹이 돋아났다.</p><h2 id="ending-title">그리고, 다시 봄.</h2><div class="ending-sign">Seasonary.</div><div class="ending-credit">GAME FACTORY · 2026</div><div class="ending-actions"><button id="back-title">타이틀로</button><button id="ending-credits">제작진</button></div></div></section>
 </div>
-</main><dialog id="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div><form method="dialog"><button>닫기</button></form></dialog>
+</main><audio id="site-bgm" loop preload="none" src="https://opengameart.org/sites/default/files/first_light_particles_0.wav"></audio><button type="button" id="sound-toggle" class="sound-toggle" data-off="true" aria-label="배경음악 재생" aria-pressed="false" title="배경음악 재생"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g class="waves"><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><path class="slash" d="m16 9 5 6m0-6-5 6"/></svg></button><dialog id="dialog"><h2 id="dialog-title"></h2><div id="dialog-body"></div><form method="dialog"><button>닫기</button></form></dialog>
 <script>
 'use strict';
 const games=[
@@ -92,12 +98,27 @@ games.forEach((g,i)=>{
 });
 $('ending-landscape').innerHTML='<div>'+art('winter')+'</div><div class="ending-spring">'+art('spring')+'</div>';
 function modal(title,body){$('dialog-title').textContent=title;$('dialog-body').innerHTML=body;if(!$('dialog').open)$('dialog').showModal()}
-function play(g){if(g.launch){window.open(g.launch,'_blank','noopener,noreferrer');return}modal(g.title,g.mode==='download'?'<p>Windows 실행 파일은 아직 연결되지 않았습니다.</p>':'<p>게임 실행 파일 연결 전입니다. 현재는 게임 소개와 오프닝을 확인할 수 있습니다.</p>')}
+function play(g){if(g.launch){bgm.pause();window.open(g.launch,'_blank','noopener,noreferrer');return}modal(g.title,g.mode==='download'?'<p>Windows 실행 파일은 아직 연결되지 않았습니다.</p>':'<p>게임 실행 파일 연결 전입니다. 현재는 게임 소개와 오프닝을 확인할 수 있습니다.</p>')}
 function guide(g){modal(g.title+' · 조작 안내','<p>'+g.core+'</p><p>'+g.platform+'</p>'+(g.controls.length?g.controls.map(([k,v])=>'<div class="control-row"><kbd>'+k+'</kbd><span>'+v+'</span></div>').join('')+'<p>기본 조작 예시입니다. 최종 게임 내 안내를 확인하세요.</p>':'<p>최종 빌드 확인 후 안내됩니다.</p>'))}
-function settings(){modal('설정','<p><label><input id="reduce-toggle" type="checkbox"> 화면 움직임 줄이기</label></p>');const c=$('reduce-toggle');c.checked=reduce;c.onchange=()=>{reduce=c.checked;document.documentElement.classList.toggle('reduced',reduce);try{localStorage.setItem('seasonary-reduce',String(reduce))}catch{}requestUpdate()}}
-function credits(){modal('GAME FACTORY','<p>2026학년도 2학기 동명대학교 자기설계교과<br>사계절 주제 장르별 게임 제작 및 비교·분석</p><table><thead><tr><th>계절</th><th>게임</th><th>장르</th></tr></thead><tbody>'+games.map(g=>'<tr><td>'+g.ko+'</td><td>'+g.title+'</td><td>'+g.genre+'</td></tr>').join('')+'</tbody></table><p>최종 제작진 정보는 확인 후 추가됩니다.</p>')}
+
+// The original CC0 recording is served by the artist's OpenGameArt upload.
+const bgm=$('site-bgm');
+let audioEnabled=true, audioLevel=.35, audioStarted=false, audioMessage='시작하기를 누르면 배경음악이 재생됩니다.';
+try{const v=localStorage.getItem('seasonary-audio-volume');if(v!==null&&Number.isFinite(Number(v)))audioLevel=Math.max(0,Math.min(1,Number(v)));audioEnabled=localStorage.getItem('seasonary-audio-enabled')!=='false'}catch{}
+function saveAudio(){try{localStorage.setItem('seasonary-audio-volume',String(audioLevel));localStorage.setItem('seasonary-audio-enabled',String(audioEnabled))}catch{}}
+function syncAudio(){bgm.volume=audioLevel;bgm.muted=!audioEnabled||audioLevel===0;const on=!bgm.paused&&!bgm.muted;const b=$('sound-toggle');b.dataset.off=String(!on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 재생');b.title=on?'배경음악 끄기':'배경음악 재생';const c=$('audio-enabled');if(c)c.checked=audioEnabled;const label=$('audio-percent');if(label)label.textContent=Math.round(audioLevel*100)+'%';const state=$('audio-state');if(state)state.textContent=audioMessage}
+function startAudio(){audioStarted=true;if(!audioEnabled||audioLevel===0){syncAudio();return}bgm.muted=false;bgm.volume=audioLevel;audioMessage='배경음악을 불러오는 중…';syncAudio();bgm.play().then(()=>{audioMessage='배경음악 재생 중';syncAudio()}).catch(e=>{audioMessage=e.name==='NotAllowedError'?'음악 버튼을 눌러 재생해 주세요.':'음원을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.';syncAudio()})}
+function toggleAudio(){if(audioEnabled&&!bgm.paused&&!bgm.muted){audioEnabled=false;bgm.pause();audioMessage='배경음악 꺼짐'}else{audioEnabled=true;if(audioLevel===0)audioLevel=.35;startAudio()}saveAudio();syncAudio()}
+$('sound-toggle').onclick=toggleAudio;
+bgm.addEventListener('playing',()=>{audioMessage='배경음악 재생 중';syncAudio()});bgm.addEventListener('pause',syncAudio);bgm.addEventListener('error',()=>{audioMessage='음원을 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.';syncAudio()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm.pause()}else if(audioStarted&&audioEnabled&&audioLevel>0){startAudio()}});
+function bindAudioSettings(){const en=$('audio-enabled'),vol=$('audio-volume');en.checked=audioEnabled;vol.value=String(Math.round(audioLevel*100));en.onchange=()=>{audioEnabled=en.checked;if(audioEnabled){if(audioLevel===0){audioLevel=.35;vol.value='35'}startAudio()}else{bgm.pause();audioMessage='배경음악 꺼짐'}saveAudio();syncAudio()};vol.oninput=()=>{audioLevel=Number(vol.value)/100;if(audioLevel===0){bgm.pause();audioMessage='음량 0%'}else if(audioEnabled&&bgm.paused){startAudio()}saveAudio();syncAudio()};syncAudio()}
+syncAudio();
+
+function settings(){modal('설정','<p><label><input id="reduce-toggle" type="checkbox"> 화면 움직임 줄이기</label></p><div class="audio-settings"><label><input id="audio-enabled" type="checkbox"> 배경음악</label><p><label for="audio-volume">음량 <span id="audio-percent"></span></label><input id="audio-volume" type="range" min="0" max="100" step="1"></p><p class="audio-state" id="audio-state" role="status"></p></div>');bindAudioSettings();const c=$('reduce-toggle');c.checked=reduce;c.onchange=()=>{reduce=c.checked;document.documentElement.classList.toggle('reduced',reduce);try{localStorage.setItem('seasonary-reduce',String(reduce))}catch{}requestUpdate()}}
+function credits(){modal('GAME FACTORY','<p>2026학년도 2학기 동명대학교 자기설계교과<br>사계절 주제 장르별 게임 제작 및 비교·분석</p><table><thead><tr><th>계절</th><th>게임</th><th>장르</th></tr></thead><tbody>'+games.map(g=>'<tr><td>'+g.ko+'</td><td>'+g.title+'</td><td>'+g.genre+'</td></tr>').join('')+'</tbody></table><p>최종 제작진 정보는 확인 후 추가됩니다.</p><p class="music-credit">BGM: <a href="https://opengameart.org/node/182244" target="_blank" rel="noopener noreferrer">First Light Particles</a> — Yoiyami · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></p>')}
 $('title-settings').onclick=$('journey-settings').onclick=settings;$('title-credits').onclick=$('ending-credits').onclick=credits;
-$('start').onclick=()=>location.hash='journey';$('return-title').onclick=$('back-title').onclick=()=>location.hash='title';
+$('start').onclick=()=>{startAudio();location.hash='journey'};$('return-title').onclick=$('back-title').onclick=()=>location.hash='title';
 function clamp(v){return Math.min(1,Math.max(0,v))}
 function ramp(v,a,b){return clamp((v-a)/(b-a))}
 function layer(el,opacity,interactive){el.style.opacity=String(opacity);el.style.transform='translateY('+((1-opacity)*16)+'px)';el.style.visibility=opacity>.025?'visible':'hidden';el.style.pointerEvents=interactive&&opacity>.8?'auto':'none';el.setAttribute('aria-hidden',String(opacity<.08));if(interactive)el.querySelectorAll('button').forEach(b=>{b.tabIndex=opacity>.8?0:-1})}
