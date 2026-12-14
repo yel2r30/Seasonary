@@ -124,6 +124,22 @@ dialog{overflow-y:auto;overscroll-behavior:contain}dialog form{position:sticky;b
 }
 
 .travel-game .game-creator{font-size:12px;color:var(--light);margin:0 0 12px}.ending-creators{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0 0 24px;font-size:12px;color:#f5f1e4;letter-spacing:.03em}
+
+/* Original supplied artwork — full-bleed, no stretching or letterboxing. */
+.title-backdrop{display:block!important;background:#253b36}
+.title-backdrop>img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.title-screen:before{background:radial-gradient(ellipse at center,#10221c6b,transparent 75%),linear-gradient(180deg,#10191429,transparent 35%,#10191470)}
+.title-content .logo{text-shadow:0 5px 28px #16251d9e}
+.journey-world{background:#4e6f5b}
+.world-strip{position:absolute;inset:0 auto 0 0;transform-origin:0 0;will-change:transform}
+.world-panel{position:absolute;top:0;height:100%;display:block;object-fit:cover;object-position:center;max-width:none}
+.journey-world:after{background:linear-gradient(180deg,#101b252c,transparent 32%,transparent 58%,#101d263d);box-shadow:none}
+.travel-season .travel-copy,.travel-story .travel-copy{filter:drop-shadow(0 3px 12px #111b19a0)}
+.travel-game .game-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.reduced #journey .chapter{background-image:linear-gradient(#17241e33,#17241e80),var(--chapter-art);background-size:cover;background-position:center}
+.reduced #journey .ending,.reduced #journey .intro{background-image:linear-gradient(#17241e55,#17241e80),url("assets/spring.webp");background-position:center;background-size:cover}
+@media(max-width:700px){.title-backdrop>img{object-position:50% 50%}}
+
 </style></head><body>
 <main>
 <section id="title" class="screen title-screen" aria-label="게임 타이틀"><div class="title-backdrop" id="title-backdrop" aria-hidden="true"></div><div class="corner">GAME FACTORY</div><div class="title-content"><div class="title-kicker">FOUR SEASONS</div><h1 class="logo">Season<i>ary</i>.</h1><div class="ornament" aria-hidden="true"><span class="spring"></span><span class="summer"></span>✧<span class="autumn"></span><span class="winter"></span></div><nav class="title-menu" aria-label="타이틀 메뉴"><button class="start" id="start">시작하기</button><button id="title-settings">설정</button><button id="title-credits">제작진</button></nav></div><div class="copyright">© 2026 GAME FACTORY</div></section>
@@ -368,47 +384,28 @@ let reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{const saved=localStorage.getItem('seasonary-reduce');if(saved!==null)reduce=saved==='true'}catch{}
 document.documentElement.classList.toggle('reduced',reduce);
 
-function buildWorld(){
- const sky=['#cfddbf','#f1d28b','#51455f','#c3d7df','#e2e9c7'];
- const far=['#9dbb99','#bc9c75','#6e5b73','#8fa9b7','#b0c8a0'];
- const mid=['#71967b','#9d8560','#564659','#758d9d','#81a086'];
- const ground=['#577b62','#826c50','#4a394b','#a8bec7','#789b73'];
- const leaf=['#e6b3ba','#a6b66e','#c17c4e','#b6cbd0','#e8c1c5'];
- const trunks=['#526b50','#62543b','#503948','#536c76','#5a7556'];
- const stops=[0,.24,.43,.65,.83,1];
- const gradient=(id,cs)=>'<linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="-900" x2="7900" y1="0" y2="0">'+cs.map((c,i)=>'<stop offset="'+(i/(cs.length-1))+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
- const rng=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
- function region(x){return Math.max(0,Math.min(4,Math.floor((x-300)/1400)))}
- function tree(x,y,size,k,front=false){
-  const c=trunks[k],l=leaf[k],f=k===3?'#e1ebed':l;
-  if(k===3)return '<g transform="translate('+x+' '+y+') scale('+size+')"><path d="M-5 0V-128H5V0" fill="'+c+'"/><path d="M0-140L-43-66H-24L-53-26H53L24-66H43Z" fill="#6e8b92"/><path d="M0-140L-43-66L-15-75L0-94L18-75L43-66ZM-53-26L-23-43L0-54L25-43L53-26Z" fill="#e6eef0"/></g>';
-  return '<g transform="translate('+x+' '+y+') scale('+size+')"><path d="M-7 0Q-1-45-5-99L5-115Q8-55 8 0ZM0-58L-43-88L-39-96L4-70ZM3-73L37-110L43-104L6-62Z" fill="'+c+'"/>'+[-38,-13,20,43].map((d,j)=>'<ellipse cx="'+d+'" cy="'+(-104-(j%2)*18)+'" rx="'+(34+j%2*7)+'" ry="'+(31+j%2*5)+'" fill="'+f+'" opacity="'+(j%2?.9:1)+'"/>').join('')+'<ellipse cy="-132" rx="36" ry="31" fill="'+f+'"/></g>';
- }
- let distant='',middle='',near='',details='';
- for(let i=0;i<65;i++){const x=-900+i*145,k=region(x),y=390+rng(i+12)*42;distant+='<path d="M'+(x-170)+' '+y+'Q'+(x-65)+' '+(y-100-rng(i)*75)+' '+(x+10)+' '+(y-118)+'Q'+(x+88)+' '+(y-55)+' '+(x+170)+' '+y+'V560H'+(x-170)+'Z" fill="'+far[k]+'" opacity=".76"/>'}
- for(let i=0;i<62;i++){const x=-700+i*148,k=region(x);middle+=tree(x,460+rng(i+1)*35,.52+rng(i+3)*.48,k)}
- for(let i=0;i<75;i++){const x=-800+i*124,k=region(x),y=676+rng(i+11)*72;near+='<g transform="translate('+x+' '+y+')"><path d="M0 50Q-20 0-17-19Q-4-10 3 26Q8-12 28-29Q32 6 12 50Z" fill="'+trunks[k]+'" opacity=".9"/><ellipse cy="26" rx="'+(25+rng(i)*16)+'" ry="12" fill="'+leaf[k]+'" opacity=".5"/></g>';if(i%4===0&&[0,4].includes(k))details+='<g transform="translate('+x+' '+(530+rng(i)*55)+')"><path d="M0 16V-9" stroke="#43694d" stroke-width="2"/><circle cy="-10" r="6" fill="#f5d9d3"/><circle cy="-10" r="2" fill="#dcb772"/></g>'}
- const house=(x,y,k,kind)=>{
-  const w=kind==='lab'?295:250,h=kind==='lab'?175:192;
-  const wall=kind==='lab'?'#e1dfc3':'#b78c65',roof=kind==='lab'?'#577e77':'#594d53';
-  return '<g transform="translate('+x+' '+y+')"><ellipse cy="10" rx="'+(w*.7)+'" ry="22" fill="#263d34" opacity=".22"/><rect x="'+(-w/2)+'" y="'+(-h)+'" width="'+w+'" height="'+h+'" rx="4" fill="'+wall+'"/><path d="M'+(-w/2-22)+' '+(-h)+'L0 '+(-h-88)+' '+(w/2+22)+' '+(-h)+'Z" fill="'+roof+'"/><path d="M'+(-w/2-22)+' '+(-h)+'H'+(w/2+22)+'" stroke="#e9d9bd" stroke-width="6"/><rect x="-30" y="-88" width="60" height="88" rx="3" fill="#3d5554"/><circle cx="18" cy="-44" r="3" fill="#f6d6a0"/>'+[-88,88].map(a=>'<g transform="translate('+a+' -108)"><rect x="-35" y="-35" width="70" height="70" rx="4" fill="#3c5156" stroke="#eee1b8" stroke-width="5"/><rect x="-28" y="-28" width="56" height="56" fill="'+(kind==='lab'?'#a6d1c9':'#f6d891')+'"/><path d="M0-29V29M-29 0H29" stroke="#e8e2bf" stroke-width="4"/></g>').join('')+(kind==='lab'?'<rect x="-72" y="-166" width="144" height="27" rx="3" fill="#58746b"/><text y="-147" text-anchor="middle" font-size="12" fill="#f7edd2" letter-spacing="3">RESEARCH LAB</text>':'<rect x="45" y="-240" width="31" height="62" fill="#816760"/>')+'</g>'
- };
- const pumpkin=(x,y,z)=>'<g transform="translate('+x+' '+y+') scale('+z+')"><path d="M0-28q0-15 9-16" stroke="#647958" stroke-width="5" fill="none"/><ellipse rx="35" ry="26" fill="#ad663e"/><ellipse rx="23" ry="26" fill="#d18b45"/><ellipse rx="12" ry="26" fill="#e4a352"/><path d="M-23-7l14-5-4 15ZM23-7l-14-5 4 15ZM-17 10q17 14 34 0" fill="#513a3c"/></g>';
- const car='<g transform="translate(5540 512)"><ellipse cx="0" cy="12" rx="145" ry="21" fill="#526d79" opacity=".35"/><path d="M-138-13L-125-57L-79-70L-39-123H53L98-65L131-52L139-13Z" fill="#526d7c" stroke="#a5bcc5" stroke-width="3"/><path d="M-63-71L-30-111H-4V-71ZM8-111H45L77-71H8Z" fill="#b8d0d8"/><rect x="-130" y="-46" width="18" height="13" rx="3" fill="#f6e2a3"/><rect x="113" y="-43" width="16" height="12" rx="3" fill="#c87c74"/><path d="M-104-69Q-64-80-39-126L51-125L87-76" stroke="#edf4f3" stroke-width="11" fill="none" stroke-linecap="round"/>'+[-89,91].map(x=>'<circle cx="'+x+'" cy="-10" r="29" fill="#344653"/><circle cx="'+x+'" cy="-10" r="13" fill="#9eb2bd"/>').join('')+'</g>';
- let city='';for(let i=0;i<7;i++){let x=5000+i*155,h=120+rng(i+44)*135;city+='<g transform="translate('+x+' 455)"><rect x="-61" y="'+(-h)+'" width="122" height="'+h+'" fill="#718b99"/><path d="M-65 '+(-h)+'H65" stroke="#e4ecee" stroke-width="9"/>'+Array.from({length:Math.floor(h/33)},(_,j)=>[-35,5,35].map(a=>'<rect x="'+a+'" y="'+(-h+16+j*32)+'" width="15" height="17" fill="#b1c5ca" opacity=".7"/>').join('')).join('')+'</g>'}
- const festival='<g transform="translate(4120 484)"><path d="M-160 0V-195M160 0V-195" stroke="#765951" stroke-width="13"/><path d="M-177-190Q0-320 177-190" fill="none" stroke="#b78b68" stroke-width="18"/><path d="M-168-186Q0-297 168-186" stroke="#e4b17c" stroke-width="3" fill="none"/><rect x="-94" y="-218" width="188" height="35" rx="5" fill="#503d4f"/><text y="-195" fill="#f2d7aa" font-size="15" text-anchor="middle" letter-spacing="3">HALLOWEEN</text>'+Array.from({length:9},(_,i)=>'<circle cx="'+(-144+i*36)+'" cy="'+(-201-48*Math.sin(i*Math.PI/8))+'" r="5" fill="#f3c47c"/>').join('')+'</g>';
- const pond='<ellipse cx="1120" cy="551" rx="260" ry="68" fill="#779f9a"/><ellipse cx="1120" cy="551" rx="218" ry="49" fill="none" stroke="#c7ded1" stroke-width="2" opacity=".6"/>'+Array.from({length:8},(_,i)=>'<g transform="translate('+(940+i*52)+' '+(535+rng(i)*42)+')"><path d="M0 0L17-7A20 10 0 1 1 10-9Z" fill="#527f62"/>'+(i%2===0?'<ellipse cy="-10" rx="7" ry="13" fill="#e9bfc8"/><ellipse cy="-10" rx="13" ry="5" fill="#f0ccd0"/>':'')+'</g>').join('');
- const seed='<g transform="translate(6910 530)"><ellipse cy="8" rx="38" ry="9" fill="#5b7b60" opacity=".55"/><path d="M0 0Q-2-30 0-62" stroke="#487b4d" stroke-width="5" fill="none"/><path d="M0-32Q-45-64-49-35Q-20-11 0-32M0-49Q36-84 45-57Q23-33 0-49" fill="#88ab65"/></g>';
- return '<svg id="world-svg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>'+gradient('worldSky',sky)+gradient('worldFar',far)+gradient('worldGround',ground)+'<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0dcc0" stop-opacity=".8"/><stop offset="1" stop-color="#ac9b7b"/></linearGradient><radialGradient id="sunGlow"><stop stop-color="#fff5ce" stop-opacity=".7"/><stop offset="1" stop-color="#fff5ce" stop-opacity="0"/></radialGradient></defs><rect x="-1200" y="-100" width="10100" height="950" fill="url(#worldSky)"/><g id="world-far" class="world-motion">'+[750,2400,4020,5600,7100].map((x,i)=>'<circle cx="'+x+'" cy="'+(125+i%2*28)+'" r="125" fill="url(#sunGlow)"/><circle cx="'+x+'" cy="'+(125+i%2*28)+'" r="'+(i===2?40:56)+'" fill="'+(i===2?'#e7bc91':'#f6e9c3')+'" opacity=".8"/>').join('')+distant+'</g><path d="M-1200 432Q0 410 700 437T2100 430T3500 445T4900 434T6300 448T8900 430V850H-1200Z" fill="url(#worldGround)"/><g id="world-mid" class="world-motion">'+middle+city+'</g><path d="M-1200 576Q-200 543 700 573T2100 565T3500 574T4900 556T6300 581T8900 568" stroke="#ad9e88" stroke-width="55" fill="none" opacity=".7"/><path d="M-1200 576Q-200 543 700 573T2100 565T3500 574T4900 556T6300 581T8900 568" stroke="#e8dfc7" stroke-width="36" fill="none" opacity=".68"/><g id="world-landmarks">'+pond+house(1400,510,0,'lab')+house(2780,512,1,'home')+festival+pumpkin(3910,522,1.2)+pumpkin(4250,524,1.1)+pumpkin(4380,542,.65)+car+seed+details+'</g><g id="world-near" class="world-motion">'+near+tree(530,745,1.7,0,true)+tree(1930,760,1.9,1,true)+tree(3350,755,1.7,2,true)+tree(4750,755,1.8,3,true)+tree(6350,760,1.65,4,true)+'</g></svg>'
-}
-$('journey-world').innerHTML=buildWorld();
-const worldSvg=$('world-svg'),worldFar=$('world-far'),worldMid=$('world-mid'),worldNear=$('world-near');
 
+const artwork={title:'assets/title.webp',spring:'assets/spring.webp',summer:'assets/summer.webp',autumn:'assets/autumn.webp',winter:'assets/winter.webp'};
+$('title-backdrop').innerHTML='<img src="'+artwork.title+'" alt="" fetchpriority="high">';
+const worldSeasons=['spring','summer','autumn','winter','spring'];
+$('journey-world').innerHTML='<div class="world-strip" id="world-strip">'+worldSeasons.map(k=>'<img class="world-panel" src="'+artwork[k]+'" alt="" decoding="async" draggable="false">').join('')+'</div>';
+const worldStrip=$('world-strip'),worldPanels=[...worldStrip.querySelectorAll('.world-panel')];
+let worldWidth=0,worldHeight=0,tileWidth=0,tileStep=0;
+function layoutWorld(vw,vh){
+ if(vw===worldWidth&&vh===worldHeight)return;
+ worldWidth=vw;worldHeight=vh;tileWidth=Math.max(vw,vh*1672/941)*1.13;tileStep=tileWidth*.84;
+ worldStrip.style.width=(tileWidth+tileStep*4)+'px';
+ worldPanels.forEach((el,i)=>{
+  el.style.width=tileWidth+'px';el.style.left=(tileStep*i)+'px';
+  el.style.maskImage=i?'linear-gradient(to right,transparent 0%,black 16%,black 100%)':'none';
+  el.style.webkitMaskImage=el.style.maskImage;
+ });
+}
 const centers=[1400,2780,4120,5540];
 games.forEach((g,i)=>{
- const land=document.createElement('div');land.className='title-land '+g.id;land.innerHTML=art(g.id);$('title-backdrop').append(land);
- const sec=document.createElement('section');sec.className='chapter '+g.id;sec.id='chapter-'+g.id;sec.setAttribute('aria-label',g.ko+' — '+g.title);
- sec.innerHTML='<div class="travel-beat travel-season"><div class="travel-copy"><div class="eyebrow">'+g.n+' / 04 · '+g.ko+'</div><h2>'+g.en+'.</h2><p>'+chapters[i].headline+'</p></div></div><div class="travel-beat travel-story"><div class="travel-copy">'+chapters[i].lines.map(t=>'<p>'+t+'</p>').join('')+'</div></div><div class="travel-beat travel-game" id="game-'+g.id+'"><div class="travel-copy"><div class="eyebrow">'+g.n+' / THE GAME</div><div class="game-art">'+art(g.id)+'<span class="preview-label">계절 콘셉트 이미지</span></div><h2>'+g.title+'</h2><p class="game-genre">'+g.genre+'</p><p class="game-creator">제작 · '+g.creator+'</p><p class="game-desc">'+g.desc+'</p><div class="game-buttons"><button class="play">'+(g.launch?(g.mode==='download'?'Windows 실행 파일 ↗':'게임 시작 ↗'):(g.mode==='download'?'공개 준비 중':'게임 연결 예정'))+'</button><button class="guide">플레이 가이드</button></div>'+(g.status?'<p class="game-status">'+g.status+'</p>':'')+'</div></div>'+(i<3?'<div class="travel-link" aria-hidden="true"><span>다음 계절로  ↓</span></div>':'<div class="travel-link" aria-hidden="true"><span>이야기의 끝으로  ↓</span></div>');
+
+ const sec=document.createElement('section');sec.className='chapter '+g.id;sec.id='chapter-'+g.id;sec.style.setProperty('--chapter-art','url('+artwork[g.id]+')');sec.setAttribute('aria-label',g.ko+' — '+g.title);
+ sec.innerHTML='<div class="travel-beat travel-season"><div class="travel-copy"><div class="eyebrow">'+g.n+' / 04 · '+g.ko+'</div><h2>'+g.en+'.</h2><p>'+chapters[i].headline+'</p></div></div><div class="travel-beat travel-story"><div class="travel-copy">'+chapters[i].lines.map(t=>'<p>'+t+'</p>').join('')+'</div></div><div class="travel-beat travel-game" id="game-'+g.id+'"><div class="travel-copy"><div class="eyebrow">'+g.n+' / THE GAME</div><div class="game-art"><img src="'+artwork[g.id]+'" alt="" loading="lazy"><span class="preview-label">계절 콘셉트 이미지</span></div><h2>'+g.title+'</h2><p class="game-genre">'+g.genre+'</p><p class="game-creator">제작 · '+g.creator+'</p><p class="game-desc">'+g.desc+'</p><div class="game-buttons"><button class="play">'+(g.launch?(g.mode==='download'?'Windows 실행 파일 ↗':'게임 시작 ↗'):(g.mode==='download'?'공개 준비 중':'게임 연결 예정'))+'</button><button class="guide">플레이 가이드</button></div>'+(g.status?'<p class="game-status">'+g.status+'</p>':'')+'</div></div>'+(i<3?'<div class="travel-link" aria-hidden="true"><span>다음 계절로  ↓</span></div>':'<div class="travel-link" aria-hidden="true"><span>이야기의 끝으로  ↓</span></div>');
  $('chapters').append(sec);
  const game=sec.querySelector('.travel-game');game.querySelector('.play').onclick=()=>play(g);game.querySelector('.guide').onclick=()=>guide(g);
  scenes.push({sec,season:sec.querySelector('.travel-season'),story:sec.querySelector('.travel-story'),game,link:sec.querySelector('.travel-link')});
@@ -457,14 +454,14 @@ function ramp(v,a,b){return clamp((v-a)/(b-a))}
 let scheduled=false;
 function requestUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
 function cameraAt(x,z,vh){
- const ratio=window.innerWidth/Math.max(1,vh),h=720/z,w=h*ratio;
- // Foreground passes faster; far hills drift more slowly. All are in the same world.
- const drift=(x-700)/5600;
- worldFar.setAttribute('transform','translate('+(drift*170)+' 0)');
- worldMid.setAttribute('transform','translate('+(drift*65)+' 0)');
- worldNear.setAttribute('transform','translate('+(-drift*240)+' 0)');
- const y=(720-h)*.65;
- worldSvg.setAttribute('viewBox',[x-w/2,y,w,h].join(' '));
+ const vw=window.innerWidth;layoutWorld(vw,vh);
+ const route=[1400,2780,4120,5540,6910];
+ let region=0;while(region<3&&x>route[region+1])region++;
+ const fraction=(x-route[region])/(route[region+1]-route[region]);
+ const center=tileWidth/2+(region+fraction)*tileStep;
+ const half=vw/(2*z),total=tileWidth+4*tileStep;
+ const camera=Math.max(half,Math.min(total-half,center));
+ worldStrip.style.transform='translate3d('+(vw/2-camera*z)+'px,'+((1-z)*vh*.62)+'px,0) scale('+z+')';
 }
 function update(){
  scheduled=false;if($('journey').hidden)return;
@@ -475,7 +472,7 @@ function update(){
  scenes.forEach((o,i)=>{
  const x=centers[i],rect=o.sec.getBoundingClientRect();
  if(rect.top<vh*.55&&rect.bottom>vh*.55)current=i;
- pts.push({y:at(o.season),x:x-600,z:1},{y:at(o.story),x:x-280,z:1.06},{y:at(o.game),x:x+(wide?220:0),z:wide?1.19:1.1},{y:at(o.link),x:x+440,z:1.01});
+ pts.push({y:at(o.season),x:x-600,z:1},{y:at(o.story),x:x-280,z:1.06},{y:at(o.game),x:x,z:wide?1.12:1.06},{y:at(o.link),x:x+440,z:1.01});
  });
  pts.push({y:at($('ending')),x:6910,z:1.08});
  let from=pts[0],to=pts[0];
